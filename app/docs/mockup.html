@@ -1,0 +1,348 @@
+<title>ワンタップ実データ診断 — 画面モック</title>
+<style>
+  :root {
+    --paper: #EEF0F6;
+    --surface: #FFFFFF;
+    --surface-2: #F6F7FB;
+    --ink: #171A2B;
+    --ink-soft: #565B73;
+    --ink-faint: #8A90A8;
+    --line: #E2E5EF;
+    --brand: #2A4BE8;
+    --brand-soft: #E8ECFD;
+    --on-brand: #FFFFFF;
+    --good: #12805C;
+    --good-soft: #E1F2EB;
+    --spike: #E1552E;
+    --spike-soft: #FBE7DF;
+    --shadow: 0 18px 40px -20px rgba(23, 26, 43, .35);
+    --radius: 30px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0B0D18;
+      --surface: #171A2B;
+      --surface-2: #1F2338;
+      --ink: #EDEFFA;
+      --ink-soft: #A0A6C4;
+      --ink-faint: #6F76A0;
+      --line: #2A2F49;
+      --brand: #6A80FF;
+      --brand-soft: #23294A;
+      --on-brand: #0B0D18;
+      --good: #3ECB93;
+      --good-soft: #12331F;
+      --spike: #FF7C52;
+      --spike-soft: #35211A;
+      --shadow: 0 18px 44px -18px rgba(0, 0, 0, .7);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #EEF0F6; --surface: #FFFFFF; --surface-2: #F6F7FB;
+    --ink: #171A2B; --ink-soft: #565B73; --ink-faint: #8A90A8; --line: #E2E5EF;
+    --brand: #2A4BE8; --brand-soft: #E8ECFD; --on-brand: #FFFFFF;
+    --good: #12805C; --good-soft: #E1F2EB; --spike: #E1552E; --spike-soft: #FBE7DF;
+    --shadow: 0 18px 40px -20px rgba(23, 26, 43, .35);
+  }
+  :root[data-theme="dark"] {
+    --paper: #0B0D18; --surface: #171A2B; --surface-2: #1F2338;
+    --ink: #EDEFFA; --ink-soft: #A0A6C4; --ink-faint: #6F76A0; --line: #2A2F49;
+    --brand: #6A80FF; --brand-soft: #23294A; --on-brand: #0B0D18;
+    --good: #3ECB93; --good-soft: #12331F; --spike: #FF7C52; --spike-soft: #35211A;
+    --shadow: 0 18px 44px -18px rgba(0, 0, 0, .7);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 60%),
+      var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "palt" 1;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; }
+
+  /* ---- masthead ---- */
+  .masthead { margin-bottom: 40px; max-width: 720px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--brand); background: var(--brand-soft);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+  .masthead h1 {
+    font-size: clamp(28px, 4vw, 40px); line-height: 1.2; letter-spacing: -.01em;
+    text-wrap: balance; margin: 18px 0 12px; font-weight: 800;
+  }
+  .masthead p { color: var(--ink-soft); font-size: 16px; margin: 0; text-wrap: pretty; }
+  .flowbar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+    font-size: 13px; color: var(--ink-soft);
+  }
+  .flowbar span { display: inline-flex; align-items: center; gap: 6px; }
+  .flowbar b { color: var(--ink); font-weight: 600; }
+  .flowbar .arw { color: var(--ink-faint); }
+
+  /* ---- gallery ---- */
+  .gallery {
+    display: grid; gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
+    align-items: start;
+  }
+  .phone {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    overflow: hidden; display: flex; flex-direction: column; min-height: 560px;
+  }
+  .phone.feature { grid-column: span 1; }
+  .statusbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px 0; font-size: 12px; color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .statusbar .sig { letter-spacing: 2px; }
+  .screen-head { padding: 8px 22px 4px; display: flex; align-items: center; gap: 10px; }
+  .step {
+    flex: none; width: 26px; height: 26px; border-radius: 8px;
+    background: var(--brand); color: var(--on-brand);
+    display: grid; place-items: center; font-weight: 700; font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .screen-head .name { font-size: 13px; font-weight: 600; color: var(--ink-soft); letter-spacing: .02em; }
+  .screen-body { padding: 14px 22px 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+  .screen-body h2 { font-size: 21px; line-height: 1.35; margin: 4px 0 0; letter-spacing: -.01em; font-weight: 800; text-wrap: balance; }
+  .lede { color: var(--ink-soft); font-size: 14px; margin: 0; }
+  .lede b { color: var(--ink); font-weight: 700; }
+  .spacer { flex: 1; }
+
+  /* form bits */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: .02em; }
+  .input {
+    border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-2);
+    padding: 13px 14px; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .input.focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); background: var(--surface); }
+  .otp { display: flex; gap: 8px; justify-content: space-between; }
+  .otp .cell {
+    flex: 1; aspect-ratio: 3/4; border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--surface-2); display: grid; place-items: center;
+    font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .otp .cell.on { border-color: var(--brand); color: var(--ink); background: var(--surface); }
+  .otp .cell.cursor { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .otp .cell.empty { color: var(--ink-faint); }
+  .link { color: var(--brand); font-size: 13px; font-weight: 600; text-decoration: none; align-self: flex-start; }
+
+  .cta {
+    border: none; border-radius: 14px; background: var(--brand); color: var(--on-brand);
+    font-size: 16px; font-weight: 700; padding: 15px; width: 100%; cursor: pointer;
+    font-family: inherit; transition: transform .12s ease, filter .12s ease;
+  }
+  .cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .cta:focus-visible { outline: 3px solid var(--brand-soft); outline-offset: 2px; }
+  .cta.ghost { background: var(--surface-2); color: var(--ink); border: 1.5px solid var(--line); }
+  .fine { font-size: 11.5px; color: var(--ink-faint); margin: 0; line-height: 1.5; }
+
+  /* consent list */
+  .consent { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .consent .row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .consent .row:last-child { border-bottom: none; }
+  .consent .k { font-size: 12px; color: var(--ink-faint); font-weight: 600; flex: none; }
+  .consent .v { font-size: 13.5px; color: var(--ink); text-align: right; font-weight: 600; }
+  .checkrow { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--ink); }
+  .checkbox { flex: none; width: 22px; height: 22px; border-radius: 7px; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+  .instrument { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--brand); background: var(--brand-soft); padding: 4px 9px; border-radius: 999px; }
+
+  /* result summary */
+  .savings { background: linear-gradient(135deg, color-mix(in srgb, var(--good) 14%, var(--surface)), var(--surface)); border: 1px solid color-mix(in srgb, var(--good) 30%, var(--line)); border-radius: 16px; padding: 16px; }
+  .savings .cap { font-size: 12px; font-weight: 700; color: var(--good); letter-spacing: .02em; }
+  .savings .big { font-size: 34px; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+  .savings .big small { font-size: 15px; font-weight: 700; color: var(--ink-soft); }
+  .savings .split { display: flex; gap: 14px; margin-top: 8px; }
+  .savings .split div { flex: 1; }
+  .savings .split .t { font-size: 11px; color: var(--ink-faint); font-weight: 600; }
+  .savings .split .n { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* chart */
+  .chartcard { border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 10px; background: var(--surface-2); }
+  .chartcard .title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+  .chartcard .title h3 { font-size: 13px; margin: 0; font-weight: 700; }
+  .legend { display: flex; gap: 12px; font-size: 10.5px; color: var(--ink-soft); font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  .chart { position: relative; height: 148px; display: flex; align-items: flex-end; gap: 4px; padding-top: 6px; }
+  .refline { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--ink-faint); }
+  .refline .lbl { position: absolute; right: 0; top: -16px; font-size: 9.5px; color: var(--ink-faint); font-weight: 700; background: var(--surface-2); padding: 0 3px; }
+  .bar { flex: 1; border-radius: 3px 3px 0 0; background: var(--brand); position: relative; min-height: 4px; transform-origin: bottom; }
+  .bar.spike { background: var(--spike); }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar { animation: rise .6s cubic-bezier(.2,.7,.2,1) backwards; }
+    @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  }
+  .xaxis { display: flex; gap: 4px; margin-top: 6px; }
+  .xaxis span { flex: 1; text-align: center; font-size: 8.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .callout { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--spike); font-weight: 600; margin-top: 4px; }
+  .callout i { width: 8px; height: 8px; background: var(--spike); border-radius: 2px; flex: none; }
+
+  /* prefill */
+  .prefill { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .prefill .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 14px; border-bottom: 1px solid var(--line); }
+  .prefill .row:last-child { border-bottom: none; }
+  .prefill .k { font-size: 12px; color: var(--ink-faint); font-weight: 600; }
+  .prefill .v { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .footnote { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 12.5px; max-width: 720px; }
+  .footnote code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 12px; }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <span class="eyebrow"><span class="dot"></span>画面モック · 5-STEP FUNNEL</span>
+    <h1>ワンタップ実データ診断</h1>
+    <p>SMS 認証とデータ提供の同意だけで、スマートメーターの 30 分値から現行料金との差と市場連動プランのバックテストを診断する獲得ファネル。所要 1 分。</p>
+    <div class="flowbar">
+      <span><b>① 電話番号</b></span><span class="arw">→</span>
+      <span><b>② SMS 認証</b></span><span class="arw">→</span>
+      <span><b>③ 同意</b></span><span class="arw">→</span>
+      <span><b>④ 診断結果</b></span><span class="arw">→</span>
+      <span><b>⑤ 申込プレフィル</b></span>
+    </div>
+  </header>
+
+  <div class="gallery">
+
+    <!-- ① 電話番号入力 -->
+    <section class="phone" aria-label="画面1 電話番号入力">
+      <div class="statusbar"><span>9:41</span><span class="sig">▮▮▮ 5G ▮</span></div>
+      <div class="screen-head"><span class="step">1</span><span class="name">電話番号入力</span></div>
+      <div class="screen-body">
+        <h2>電話番号で本人確認</h2>
+        <p class="lede">ご登録の電話番号に、確認コードを SMS でお送りします。</p>
+        <div class="field">
+          <label for="tel">携帯電話番号</label>
+          <div class="input focus" id="tel">090 1234 5678</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="cta">確認コードを送る</button>
+        <p class="fine">通信料はお客様のご負担となります。電話番号は本人確認の目的のみに使用します。</p>
+      </div>
+    </section>
+
+    <!-- ② SMS認証 -->
+    <section class="phone" aria-label="画面2 SMS認証">
+      <div class="statusbar"><span>9:41</span><span class="sig">▮▮▮ 5G ▮</span></div>
+      <div class="screen-head"><span class="step">2</span><span class="name">SMS 認証</span></div>
+      <div class="screen-body">
+        <h2>確認コードを入力</h2>
+        <p class="lede"><b>090-1234-5678</b> 宛にコードを送信しました。</p>
+        <div class="otp" role="group" aria-label="確認コード6桁">
+          <div class="cell on">4</div>
+          <div class="cell on">8</div>
+          <div class="cell on">2</div>
+          <div class="cell cursor empty">|</div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+        </div>
+        <a class="link" href="#">コードを再送する（0:42）</a>
+        <div class="spacer"></div>
+        <button class="cta">認証する</button>
+        <p class="fine">コードが届かない場合は、電波状況をご確認のうえ再送してください。</p>
+      </div>
+    </section>
+
+    <!-- ③ 同意 -->
+    <section class="phone" aria-label="画面3 データ提供の同意">
+      <div class="statusbar"><span>9:41</span><span class="sig">▮▮▮ 5G ▮</span></div>
+      <div class="screen-head"><span class="step">3</span><span class="name">データ提供の同意</span></div>
+      <div class="screen-body">
+        <h2>データ提供への同意</h2>
+        <p class="lede">以下の内容を確認し、同意のうえ診断に進みます。</p>
+        <div class="consent">
+          <div class="row"><span class="k">提供先</span><span class="v">非実在電力株式会社</span></div>
+          <div class="row"><span class="k">利用目的</span><span class="v">電気料金プランの診断</span></div>
+          <div class="row"><span class="k">対象データ</span><span class="v">スマートメーター<br>30 分値・契約情報</span></div>
+          <div class="row"><span class="k">保持期間</span><span class="v">診断完了まで<br>（診断後に破棄）</span></div>
+        </div>
+        <div class="checkrow"><span class="checkbox" aria-hidden="true">✓</span><span>上記のデータ提供に同意します</span></div>
+        <div class="spacer"></div>
+        <button class="cta">同意して診断する</button>
+        <p class="fine">電力データ活用制度（改正電気事業法 37 条）に基づき、電力データ管理協会経由で取得します。</p>
+      </div>
+    </section>
+
+    <!-- ④ 診断結果（主役） -->
+    <section class="phone feature" aria-label="画面4 診断結果">
+      <div class="statusbar"><span>9:41</span><span class="sig">▮▮▮ 5G ▮</span></div>
+      <div class="screen-head"><span class="step">4</span><span class="name">診断結果</span></div>
+      <div class="screen-body">
+        <h2>あなたの実データ診断</h2>
+        <div class="savings">
+          <div class="cap">過去 12 ヶ月を市場連動プランで再計算すると</div>
+          <div class="big">年 ¥17,000 <small>お得</small></div>
+          <div class="split">
+            <div><div class="t">現行プラン</div><div class="n">¥182,400</div></div>
+            <div><div class="t">市場連動プラン</div><div class="n" style="color:var(--good)">¥165,400</div></div>
+          </div>
+        </div>
+        <div class="chartcard">
+          <div class="title">
+            <h3>月別バックテスト（実 30 分値）</h3>
+            <div class="legend"><span><i style="background:var(--brand)"></i>市場連動</span><span><i style="background:var(--spike)"></i>高騰月</span></div>
+          </div>
+          <div class="chart" role="img" aria-label="12ヶ月の市場連動プラン月別料金の棒グラフ。8月と1月が高騰月として強調されている。">
+            <div class="refline" style="bottom:84%"><span class="lbl">現行平均 ¥15,200</span></div>
+            <div class="bar" style="height:73%; animation-delay:.02s"></div>
+            <div class="bar" style="height:71%; animation-delay:.06s"></div>
+            <div class="bar" style="height:67%; animation-delay:.10s"></div>
+            <div class="bar" style="height:65%; animation-delay:.14s"></div>
+            <div class="bar" style="height:70%; animation-delay:.18s"></div>
+            <div class="bar" style="height:78%; animation-delay:.22s"></div>
+            <div class="bar spike" style="height:93%; animation-delay:.26s"></div>
+            <div class="bar" style="height:76%; animation-delay:.30s"></div>
+            <div class="bar" style="height:69%; animation-delay:.34s"></div>
+            <div class="bar" style="height:71%; animation-delay:.38s"></div>
+            <div class="bar" style="height:81%; animation-delay:.42s"></div>
+            <div class="bar spike" style="height:100%; animation-delay:.46s"></div>
+          </div>
+          <div class="xaxis">
+            <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>1</span>
+          </div>
+          <div class="callout"><i></i>高騰した月（2024/8・2025/1）も隠さず表示しています</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="cta">この結果で申し込む</button>
+      </div>
+    </section>
+
+    <!-- ⑤ 申込プレフィル -->
+    <section class="phone" aria-label="画面5 申込内容の確認">
+      <div class="statusbar"><span>9:41</span><span class="sig">▮▮▮ 5G ▮</span></div>
+      <div class="screen-head"><span class="step">5</span><span class="name">申込内容の確認</span></div>
+      <div class="screen-body">
+        <h2>お申し込み内容の確認</h2>
+        <span class="instrument">⚡ スマートメーターから自動取得</span>
+        <div class="prefill">
+          <div class="row"><span class="k">契約名義</span><span class="v">電力 太郎</span></div>
+          <div class="row"><span class="k">供給地点</span><span class="v">東京エリア</span></div>
+          <div class="row"><span class="k">現在の契約</span><span class="v">従量電灯 B ・ 40A</span></div>
+          <div class="row"><span class="k">平均使用量</span><span class="v">380 kWh/月</span></div>
+          <div class="row"><span class="k">切替後プラン</span><span class="v">市場連動プラン</span></div>
+        </div>
+        <p class="lede">取得済みの契約情報を反映しました。修正も可能です。</p>
+        <div class="spacer"></div>
+        <button class="cta">この内容で申し込む</button>
+        <button class="cta ghost">内容を修正する</button>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="footnote">
+    画面はモックです。数値はサンプル 30 分値に基づく試算例で、実データではありません。料金モデルの係数（<code>alpha</code> / 基本料 / 賦課金 / 段階単価）は <code>core</code> の <code>TariffConfig</code> に外出しし、本番で実料金に差し替えます。日本語書体はシステムフォント（Hiragino / Yu Gothic / Noto Sans JP）に委ねています（Artifact の CSP により Web フォントは inline できないため）。
+  </p>
+</div>
