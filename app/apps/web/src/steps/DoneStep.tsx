@@ -1,6 +1,6 @@
 export function DoneStep() {
   return (
-    <div className="done">
+    <div className="done-screen">
       <div className="done-check" aria-hidden>
         ✓
       </div>
